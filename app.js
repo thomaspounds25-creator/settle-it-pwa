@@ -51,9 +51,14 @@ function showView(view){
 function openDialog(id){$("#"+id).showModal();}
 function closeDialog(id){$("#"+id).close();}
 function checkin(){
- const today=new Date().toISOString().slice(0,10);
+ // Use the visitor's local calendar day, not UTC, for daily claims.
+ const now=new Date();
+ const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
  if(state.lastCheckin===today){toast("You've already claimed today's reward.");return;}
- state.lastCheckin=today;state.coins+=5;state.points+=5;save();render();toast("Daily reward claimed: +5 Settle Coins!");
+ state.lastCheckin=today;
+ state.coins=(Number(state.coins)||0)+5;
+ state.points=(Number(state.points)||0)+5;
+ save();render();toast("Daily reward claimed: +5 Settle Coins!");
 }
 function watchAd(){
  // Demonstration only: never represent this as a real ad impression.
@@ -105,6 +110,8 @@ $("#createForm").addEventListener("submit",e=>{
  state.debates.unshift(d);state.created++;state.points+=15;save();render();closeDialog("createDialog");e.target.reset();showView("feed");toast("Debate launched! +15 Verdict Points.");
 });
 document.addEventListener("click",e=>{
+ const daily=e.target.closest("#dailyCheckin, #walletCheckin");
+ if(daily){e.preventDefault();checkin();return;}
  const view=e.target.closest("[data-view]");if(view)showView(view.dataset.view);
  const action=e.target.closest("[data-action]");
  if(action){const id=action.dataset.id;if(action.dataset.action==="open")openDetail(id);else{const d=state.debates.find(x=>x.id===id);if(d?.voted!==null)openDetail(id);else openDetail(id);} }
@@ -121,7 +128,6 @@ $("#detailDialog").addEventListener("submit",e=>{
 $("#createHero").onclick=$("#newDebate").onclick=$("#bottomCreate").onclick=()=>openDialog("createDialog");
 $("#openWallet").onclick=$("#bottomWallet").onclick=()=>openDialog("walletDialog");
 $("#bottomProfile").onclick=()=>{render();openDialog("profileDialog");};
-$("#dailyCheckin").onclick=$("#walletCheckin").onclick=checkin;
 $("#watchAd").onclick=watchAd;
 $("#inviteFriend").onclick=shareApp;
 $("#shareApp").onclick=shareApp;
