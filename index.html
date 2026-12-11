@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090817">
+  <meta name="description" content="Bring the argument. Get the verdict.">
+  <title>SETTLE IT — The people decide</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Settle It home"><span class="brand-mark">S</span><span>SETTLE<span class="brand-dot">.</span>IT</span></a>
+      <div class="top-actions">
+        <button class="icon-btn" id="shareApp" title="Share Settle It" aria-label="Share app">↗</button>
+        <button class="wallet-pill" id="openWallet"><span>✦</span><b id="coinBalance">120</b></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> THE INTERNET'S COURTROOM</div>
+        <h1>Bring the argument.<br><span class="gradient-text">Get the verdict.</span></h1>
+        <p>Two sides. One question. The people decide.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="createHero">＋ Start a debate</button>
+          <button class="btn btn-ghost" id="dailyCheckin">✦ Daily reward</button>
+        </div>
+        <div class="hero-stats">
+          <div><b id="debateCount">08</b><span>debates today</span></div>
+          <div><b id="voteCount">2.4k</b><span>community votes</span></div>
+          <div><b>24/7</b><span>debate mode</span></div>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Main navigation">
+        <button class="tab active" data-view="feed">🔥 For you</button>
+        <button class="tab" data-view="trending">↗ Trending</button>
+        <button class="tab" data-view="leaderboard">🏆 Leaderboard</button>
+      </nav>
+
+      <section id="feedView" class="view">
+        <div class="section-heading"><div><span class="eyebrow">THE HOT SEAT</span><h2>Settle these.</h2></div><button class="text-btn" id="newDebate">＋ Create</button></div>
+        <div id="debateList" class="debate-list"></div>
+      </section>
+
+      <section id="trendingView" class="view hidden">
+        <div class="section-heading"><div><span class="eyebrow">THE CROWD HAS SPOKEN</span><h2>Trending now.</h2></div></div>
+        <div id="trendingList" class="debate-list"></div>
+      </section>
+
+      <section id="leaderboardView" class="view hidden">
+        <div class="section-heading"><div><span class="eyebrow">WEEKLY BRAGGING RIGHTS</span><h2>Top voices.</h2></div></div>
+        <div class="leader-card">
+          <div class="leader-row champion"><span class="rank">1</span><span class="avatar pink">👑</span><div class="leader-info"><b>DebateDynamo</b><small>Top contributor</small></div><b>2,840 <small>VP</small></b></div>
+          <div class="leader-row"><span class="rank">2</span><span class="avatar blue">🦊</span><div class="leader-info"><b>HotTakeHero</b><small>Sharp thinker</small></div><b>2,410 <small>VP</small></b></div>
+          <div class="leader-row"><span class="rank">3</span><span class="avatar gold">⚡</span><div class="leader-info"><b>ActuallyTho</b><small>Daily regular</small></div><b>2,105 <small>VP</small></b></div>
+          <div class="leader-row you"><span class="rank">—</span><span class="avatar violet">✦</span><div class="leader-info"><b>You</b><small>Your journey starts here</small></div><b id="yourPoints">0 <small>VP</small></b></div>
+        </div>
+        <p class="muted center">Verdict Points reward participation and reputation—not purchased voting power.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="bottom-item selected" data-view="feed"><span>⌂</span>Home</button>
+      <button class="bottom-item" id="bottomCreate"><span>＋</span>Create</button>
+      <button class="bottom-item" id="bottomWallet"><span>✦</span>Rewards</button>
+      <button class="bottom-item" id="bottomProfile"><span>◉</span>Profile</button>
+    </nav>
+  </div>
+
+  <dialog id="createDialog" class="modal">
+    <form method="dialog" id="createForm">
+      <div class="modal-head"><div><span class="eyebrow">LIGHT THE MATCH</span><h2>Start a debate</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <label>What's the question?<input id="questionInput" maxlength="110" required placeholder="Is pineapple on pizza a crime?"></label>
+      <div class="two-inputs">
+        <label>Side A<input id="sideAInput" maxlength="55" required placeholder="Team pineapple"></label>
+        <label>Side B<input id="sideBInput" maxlength="55" required placeholder="Team no pineapple"></label>
+      </div>
+      <label>Category<select id="categoryInput"><option>Just for fun</option><option>Relationships</option><option>Food</option><option>Pop culture</option><option>Life</option><option>Work</option></select></label>
+      <button class="btn btn-primary full" type="submit">Launch debate ↗</button>
+      <p class="tiny muted">Keep it respectful. No personal attacks, private information, or targeted harassment.</p>
+    </form>
+  </dialog>
+
+  <dialog id="walletDialog" class="modal">
+    <div class="modal-head"><div><span class="eyebrow">YOUR REWARD VAULT</span><h2>Wallet & rewards</h2></div><button class="close-btn" data-close="walletDialog">×</button></div>
+    <div class="wallet-hero"><span>✦ SETTLE COINS</span><strong id="walletCoins">120</strong><small>Use coins for cosmetic perks and bonus experiences.</small></div>
+    <div class="reward-row"><div class="reward-icon">▶</div><div class="reward-copy"><b>Watch a rewarded ad</b><small>Demo: earn 3 bonus tokens. Real ads aren't connected yet.</small></div><button class="btn btn-small btn-primary" id="watchAd">Watch · +3</button></div>
+    <div class="reward-row"><div class="reward-icon">☀</div><div class="reward-copy"><b>Daily check-in</b><small>Collect a daily bonus once per day.</small></div><button class="btn btn-small btn-ghost" id="walletCheckin">Claim · +5</button></div>
+    <div class="reward-row"><div class="reward-icon">↗</div><div class="reward-copy"><b>Invite a friend</b><small>Share your invite link. Rewards activate after a real referral system is connected.</small></div><button class="btn btn-small btn-ghost" id="inviteFriend">Invite</button></div>
+    <p class="tiny muted">Rewards are in-app demo balances with no cash value. Voting results remain one-person, one-vote per debate.</p>
+  </dialog>
+
+  <dialog id="profileDialog" class="modal">
+    <div class="modal-head"><div><span class="eyebrow">YOUR SPACE</span><h2>Player profile</h2></div><button class="close-btn" data-close="profileDialog">×</button></div>
+    <div class="profile-banner"><div class="profile-avatar">✦</div><h3>New Voice</h3><p>Fresh to the courtroom</p></div>
+    <div class="profile-metrics"><div><b id="profileVotes">0</b><small>Votes cast</small></div><div><b id="profileVP">0</b><small>Verdict points</small></div><div><b id="profileCreated">0</b><small>Debates started</small></div></div>
+    <div class="premium-card"><span class="eyebrow">LEVEL UP YOUR EXPERIENCE</span><h3>SETTLE IT PLUS</h3><p>Ad-light experience, exclusive profile styles, creator tools and deeper stats.</p><div class="premium-price">$4.99 <small>/ month · proposed</small></div><button class="btn btn-primary full" id="premiumInfo">Explore Plus</button><small class="muted">Preview only. No payment processing is enabled.</small></div>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal detail-modal">
+    <div id="detailContent"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
